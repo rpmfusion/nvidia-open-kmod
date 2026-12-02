@@ -31,7 +31,7 @@ Name:          nvidia-open-kmod
 Epoch:         3
 Version:       620.85.02
 # Taken over by kmodtool
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       NVIDIA open display driver kernel module
 License:       GPLv2 and MIT
 URL:           https://github.com/NVIDIA/open-gpu-kernel-modules
@@ -39,8 +39,6 @@ URL:           https://github.com/NVIDIA/open-gpu-kernel-modules
 Source0:       %{url}/archive/%{version}/open-gpu-kernel-modules-%{version}.tar.gz
 Source11:      nvidia-open-kmodtool-excludekernel-filterfile
 Patch0:        set_driver_defaults.patch
-# https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1289#issuecomment-6859474694
-Patch1:        0001-nvkms-Move-nvHsAllocDevice-before-nvAllocLutSurfaces.patch
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -69,7 +67,8 @@ echo "Set nvidia to notifiers=1 and memoryallocations=1"
 %patch -P0 -p1 -d open-gpu-kernel-modules-%{version}
 %endif
 (cd open-gpu-kernel-modules-%{version}
-%patch -P1 -p1
+echo "no patch to apply"
+#patch -P1 -p1
 )
 
 for kernel_version in %{?kernel_versions} ; do
@@ -105,6 +104,9 @@ done
 
 
 %changelog
+* Wed Dec 02 2026 Nicolas Chauvet <kwizart@gmail.com> - 3:620.85.02-2
+- Drop merged patch
+
 * Wed Dec 02 2026 Leigh Scott <leigh123linux@gmail.com> - 3:620.85.02-1
 - Update to 620.85.02 release
 
