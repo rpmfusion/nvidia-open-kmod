@@ -1,7 +1,7 @@
 diff -uNrp a/kernel-open/nvidia/os-interface.c b/kernel-open/nvidia/os-interface.c
---- a/kernel-open/nvidia/os-interface.c 2026-10-06 05:56:14.000000000 +0100
-+++ b/kernel-open/nvidia/os-interface.c 2026-10-08 00:33:09.988807593 +0100
-@@ -1992,7 +1992,7 @@ NV_STATUS NV_API_CALL os_allocate_tempor
+--- a/kernel-open/nvidia/os-interface.c 2026-11-29 11:31:34.000000000 +0000
++++ b/kernel-open/nvidia/os-interface.c 2026-12-02 09:07:38.544954402 +0000
+@@ -2072,7 +2072,7 @@ NV_STATUS NV_API_CALL os_allocate_tempor
  {
      struct file *file = ERR_PTR(-EOPNOTSUPP);
  #if NV_FILESYSTEM_ACCESS_AVAILABLE
